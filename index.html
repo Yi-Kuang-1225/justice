@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>淨零公正轉型計畫</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            900: '#0f172a', // Deep slate for general layout
+                            800: '#1e293b',
+                            700: '#334155',
+                            accent: '#0d9488', // Teal for eco/net-zero
+                            highlight: '#d97706', // Amber for important nodes
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #f8fafc; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased h-screen flex overflow-hidden">
+
+    <!-- Sidebar / Navigation -->
+    <aside class="w-64 bg-primary-900 text-white flex flex-col h-full shadow-2xl z-20 shrink-0">
+        <div class="p-6 border-b border-slate-700">
+            <h1 class="text-xl font-bold tracking-wider flex items-center gap-2">
+                <i class="fa-solid fa-leaf text-primary-accent"></i>
+                淨零公正轉型推動計畫
+            </h1>
+            <p class="text-xs text-slate-400 mt-2"> </p>
+        </div>
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <button onclick="switchTab('timeline')" id="btn-timeline" class="w-full text-left px-6 py-3 hover:bg-primary-800 transition-colors flex items-center gap-3 bg-primary-800 border-r-4 border-primary-accent">
+                        <i class="fa-solid fa-calendar-check w-5 text-center"></i> 計畫推動期程
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('meetings')" id="btn-meetings" class="w-full text-left px-6 py-3 hover:bg-primary-800 transition-colors flex items-center gap-3 border-r-4 border-transparent">
+                        <i class="fa-solid fa-comments w-5 text-center"></i> 溝通與協調機制
+                    </button>
+                </li>
+                
+                <li class="mt-6 mb-2 px-6">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">核心理念</span>
+                </li>
+                <li>
+                    <button onclick="switchTab('justice')" id="btn-justice" class="w-full text-left px-6 py-3 hover:bg-primary-800 transition-colors flex items-center gap-3 border-r-4 border-transparent">
+                        <i class="fa-solid fa-scale-balanced w-5 text-center text-purple-400"></i> 三種核心正義
+                    </button>
+                </li>
+
+                <li class="mt-6 mb-2 px-6">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">具體行動方案</span>
+                </li>
+                <li>
+                    <button onclick="switchTab('energy-plan')" id="btn-energy-plan" class="w-full text-left px-6 py-3 hover:bg-primary-800 transition-colors flex items-center gap-3 border-r-4 border-transparent">
+                        <i class="fa-solid fa-bolt w-5 text-center text-blue-400"></i> 能源部門方案
+                    </button>
+                </li>
+                <li>
+                    <button onclick="switchTab('mfg-plan')" id="btn-mfg-plan" class="w-full text-left px-6 py-3 hover:bg-primary-800 transition-colors flex items-center gap-3 border-r-4 border-transparent">
+                        <i class="fa-solid fa-industry w-5 text-center text-emerald-400"></i> 製造部門方案
+                    </button>
+                </li>
+            </ul>
+        </nav>
+        <div class="p-6 text-xs text-slate-500 border-t border-slate-700 leading-relaxed">
+            邁向2050淨零排放<br>不遺落任何人的轉型願景
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-50 relative">
+        
+        <!-- Header -->
+        <header class="bg-white shadow-sm sticky top-0 z-10 px-8 py-5 flex justify-between items-center">
+            <h2 id="current-section-title" class="text-2xl font-bold text-slate-800">計畫推動期程</h2>
+            <div class="flex items-center gap-4 text-sm text-slate-500 bg-slate-100 px-4 py-2 rounded-full">
+                <span><i class="fa-regular fa-clock mr-1 text-primary-accent"></i> 政策邁入關鍵執行期 (115-117年)</span>
+            </div>
+        </header>
+
+        <div class="p-8 max-w-5xl mx-auto">
+
+            <!-- Tab 1: Timeline (Vertical Flowchart) -->
+            <section id="timeline" class="tab-content active">
+                <div class="bg-white rounded-2xl shadow-sm p-8 mb-8 border border-slate-200">
+                    <h3 class="text-xl font-bold mb-8 text-primary-900 border-b border-slate-100 pb-4 flex items-center">
+                        <i class="fa-solid fa-timeline mr-3 text-primary-accent"></i>淨零公正轉型推動進程
+                    </h3>
+                    
+                    <!-- Vertical Timeline Structure -->
+                    <div class="relative border-l-2 border-slate-200 ml-4 md:ml-8 space-y-10 pb-4">
+                        
+                        <!-- Node 1 -->
+                        <div class="relative pl-8 group">
+                            <div class="absolute w-4 h-4 bg-slate-300 rounded-full -left-[9px] top-1.5 border-2 border-white group-hover:bg-slate-400 transition-colors shadow-sm"></div>
+                            <div class="bg-slate-50 border border-slate-100 rounded-xl p-6 shadow-sm group-hover:shadow-md transition-shadow">
+                                <span class="text-sm font-bold text-slate-500 mb-2 flex items-center gap-2">
+                                    <i class="fa-regular fa-calendar"></i> 2021年4月22日
+                                </span>
+                                <h4 class="font-bold text-lg text-slate-800 mb-2">總統宣示「2050淨零轉型」</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">正式將2050淨零排放確立為國家長期發展目標，帶動各部會啟動轉型規劃。</p>
+                            </div>
+                        </div>
+
+                        <!-- Node 2 -->
+                        <div class="relative pl-8 group">
+                            <div class="absolute w-4 h-4 bg-slate-300 rounded-full -left-[9px] top-1.5 border-2 border-white group-hover:bg-slate-400 transition-colors shadow-sm"></div>
+                            <div class="bg-slate-50 border border-slate-100 rounded-xl p-6 shadow-sm group-hover:shadow-md transition-shadow">
+                                <span class="text-sm font-bold text-slate-500 mb-2 flex items-center gap-2">
+                                    <i class="fa-regular fa-calendar"></i> 2022年3月30日
+                                </span>
+                                <h4 class="font-bold text-lg text-slate-800 mb-2">發布「臺灣2050淨零排放路徑及策略總說明」</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">提出能源、產業、生活、社會四大轉型。正式將「公正轉型」列為十二項關鍵戰略之一。</p>
+                            </div>
+                        </div>
+
+                        <!-- Node 3 -->
+                        <div class="relative pl-8 group">
+                            <div class="absolute w-4 h-4 bg-slate-300 rounded-full -left-[9px] top-1.5 border-2 border-white group-hover:bg-slate-400 transition-colors shadow-sm"></div>
+                            <div class="bg-slate-50 border border-slate-100 rounded-xl p-6 shadow-sm group-hover:shadow-md transition-shadow">
+                                <span class="text-sm font-bold text-slate-500 mb-2 flex items-center gap-2">
+                                    <i class="fa-regular fa-calendar"></i> 2022年底至2024年
+                                </span>
+                                <h4 class="font-bold text-lg text-slate-800 mb-2">啟動社會溝通與治理機制建構</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed">跨部會密集舉辦社會溝通會議，確立公私協力的治理框架，探討勞工、產業與區域的衝擊。</p>
+                            </div>
+                        </div>
+
+                        <!-- Node 4 (Highlight - Recent) -->
+                        <div class="relative pl-8 group">
+                            <div class="absolute w-5 h-5 bg-amber-500 rounded-full -left-[11px] top-1.5 border-4 border-white shadow-md ring-2 ring-amber-100"></div>
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-6 shadow-sm group-hover:shadow-md transition-shadow">
+                                <span class="text-sm font-bold text-amber-700 mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-flag text-amber-600"></i> 2025年1月23日
+                                </span>
+                                <h4 class="font-bold text-xl text-slate-900 mb-2">核定「臺灣總體減碳行動計畫」</h4>
+                                <p class="text-slate-700 text-sm leading-relaxed">由上而下設定各部門減碳責任，推出六大部門「減碳旗艦計畫」，加大力道並強化配套。</p>
+                            </div>
+                        </div>
+
+                        <!-- Node 5 (Execution - Future) -->
+                        <div class="relative pl-8 group">
+                            <div class="absolute w-5 h-5 bg-primary-accent rounded-full -left-[11px] top-1.5 border-4 border-white shadow-md animate-pulse"></div>
+                            <div class="bg-teal-50 border border-teal-200 rounded-xl p-6 shadow-md">
+                                <span class="text-sm font-bold text-teal-700 mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-rocket text-teal-600"></i> 2026-2028 (115-117年)
+                                </span>
+                                <h4 class="font-bold text-xl text-slate-900 mb-2">執行「國家公正轉型行動計畫」與部門方案</h4>
+                                <p class="text-slate-700 text-sm leading-relaxed">政策邁入關鍵執行期，將辦理大型公民參與會議，並透過社會對話進行滾動式修正與實質資源挹注，落實轉型願景。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic Placeholders -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col items-center justify-center min-h-[180px] hover:bg-slate-50 transition-colors">
+                        <i class="fa-solid fa-people-arrows text-4xl text-slate-300 mb-4"></i>
+                        <h4 class="font-bold text-slate-700">社會參與及意見徵詢</h4>
+                        <p class="text-xs text-slate-500 mt-2 text-center">廣納各界聲音，確保政策具備包容性</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col items-center justify-center min-h-[180px] hover:bg-slate-50 transition-colors">
+                        <i class="fa-solid fa-magnifying-glass-chart text-4xl text-slate-300 mb-4"></i>
+                        <h4 class="font-bold text-slate-700">重點關注議題與聲量</h4>
+                        <p class="text-xs text-slate-500 mt-2 text-center">持續追蹤勞工就業、產業輔導等關鍵指標</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Meetings (Communication Matrix) -->
+            <section id="meetings" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-slate-200">
+                    <div class="p-6 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                        <h3 class="text-xl font-bold text-primary-900 flex items-center">
+                            <i class="fa-solid fa-sitemap mr-3 text-primary-accent"></i>治理結構與跨部會溝通節點
+                        </h3>
+                        <span class="text-sm px-4 py-1.5 bg-slate-200 text-slate-700 rounded-full font-medium">跨部會協調與社會對話場域</span>
+                    </div>
+                    <div class="overflow-x-auto p-4">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 text-slate-500 text-sm uppercase tracking-widest border-b-2 border-slate-200">
+                                    <th class="p-4 w-40 text-center">主責機關</th>
+                                    <th class="p-4">會議名稱</th>
+                                    <th class="p-4">主持人</th>
+                                    <th class="p-4 w-1/2">辦理目的與任務</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm">
+                                <!-- Highest Level -->
+                                <tr class="hover:bg-slate-50 border-b border-slate-100 transition-colors">
+                                    <td class="p-4 align-middle text-center">
+                                        <div class="bg-gradient-to-r from-orange-500 to-orange-400 text-white font-bold px-4 py-2 rounded-lg shadow-sm w-28 mx-auto flex items-center justify-center gap-1">
+                                            總統府
+                                        </div>
+                                    </td>
+                                    <td class="p-4 font-bold text-slate-800 text-base">氣候變遷對策委員會</td>
+                                    <td class="p-4 text-slate-700 font-medium">總統</td>
+                                    <td class="p-4 text-slate-600 leading-relaxed">
+                                        <span class="bg-orange-100 text-orange-800 text-xs px-2 py-1 rounded mr-2">臨時提案</span><br>
+                                        臨時提案:守護能源轉型緊急行動方案2.0 (如揭露核電三原則相關資訊、國際局勢及能源安全韌性)。
+                                    </td>
+                                </tr>
+                                
+                                <!-- NDC Level -->
+                                <tr class="hover:bg-slate-50 border-b border-slate-50 transition-colors">
+                                    <td class="p-4 align-top text-center" rowspan="4">
+                                        <div class="bg-gradient-to-r from-teal-600 to-teal-500 text-white font-bold px-4 py-2 rounded-lg shadow-sm w-28 mx-auto mb-2 flex items-center justify-center gap-1">
+                                            國發會
+                                        </div>
+                                        <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-1 rounded border border-teal-100 inline-block"></span>
+                                    </td>
+                                    <td class="p-4 font-bold text-slate-800 text-base border-t border-slate-100">淨零公正轉型委員會</td>
+                                    <td class="p-4 text-slate-700 font-medium border-t border-slate-100">國發會高副主委</td>
+                                    <td class="p-4 text-slate-600 leading-relaxed border-t border-slate-100">
+                                        <span class="bg-teal-100 text-teal-800 text-xs px-2 py-1 rounded mr-2">總體指導</span>
+                                        目前為第2屆，共21位委員，負責重大議題之指導與確認。
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 border-b border-slate-50 transition-colors">
+                                    <td class="p-4 font-semibold text-slate-700 border-t border-slate-100 bg-slate-50/50">策略規劃小組</td>
+                                    <td class="p-4 text-slate-700 border-t border-slate-100 bg-slate-50/50">國發會高副主委</td>
+                                    <td class="p-4 text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                                        1. 各部會公正轉型議題研究成果交流<br>2. 檢視淨零關鍵戰略之公正轉型推動策略
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 border-b border-slate-50 transition-colors">
+                                    <td class="p-4 font-semibold text-slate-700 border-t border-slate-100">社會溝通小組</td>
+                                    <td class="p-4 text-slate-700 border-t border-slate-100">國發會高副主委</td>
+                                    <td class="p-4 text-slate-600 leading-relaxed border-t border-slate-100">
+                                        1. 考量社會關注，鑑別公正轉型優先議題<br>2. 公私協力進行社會溝通，提升政策參與度
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50 border-b border-slate-200 transition-colors">
+                                    <td class="p-4 font-semibold text-slate-700 border-t border-slate-100 bg-slate-50/50">第1及第2階段<br>意見徵詢會議</td>
+                                    <td class="p-4 text-slate-700 border-t border-slate-100 bg-slate-50/50">各部門機關首長<br>或代表</td>
+                                    <td class="p-4 text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                                        [第1階段] 說明方案內涵，蒐集各界意見據以修正。<br>
+                                        [第2階段] 公開行動方案，回應前階段意見並開放新徵詢。
+                                    </td>
+                                </tr>
+
+                                <!-- MOEA Level -->
+                                <tr class="hover:bg-slate-50 transition-colors">
+                                    <td class="p-4 align-middle text-center">
+                                        <div class="bg-gradient-to-r from-blue-600 to-blue-500 text-white font-bold px-4 py-2 rounded-lg shadow-sm w-28 mx-auto mb-2 flex items-center justify-center gap-1">
+                                            經濟部
+                                        </div>
+                                        <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-1 rounded border border-blue-100 inline-block"></span>
+                                    </td>
+                                    <td class="p-4 font-bold text-slate-800 text-base">經濟部常態性社會溝通</td>
+                                    <td class="p-4 text-slate-700 font-medium">經濟部次長</td>
+                                    <td class="p-4 text-slate-600 leading-relaxed">
+                                        常態性辦理民間團體(NGO)及利害關係人之意見徵詢，確保方案落地。
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Justice (三種核心正義) -->
+            <section id="justice" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8">
+                    <div class="flex items-center space-x-4 mb-6 pb-4 border-b border-slate-100">
+                        <div class="p-3 bg-purple-50 rounded-xl text-purple-600">
+                            <i class="fa-solid fa-scale-balanced text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-900">淨零公正轉型的三種核心正義</h3>
+                    </div>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        在邁向淨零排放的過程中，為確保不遺落任何人，公正轉型政策建立在以下三種核心正義基礎上，用以評估與平衡各方利害關係人的權益。
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- 肯認正義 -->
+                        <div class="bg-slate-50 rounded-xl p-6 border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-purple-500"></div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-1">1. 肯認正義</h4>
+                            <p class="text-xs font-bold text-purple-600 mb-4 tracking-wider uppercase">Recognitional Justice</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                確認淨零轉型可能牽連的所有利害關係族群。包括正確確認與區分利害關係人；承認既有的權利與契約；結合現存的措施、制度與習俗；以及整合不同的看法與觀點。
+                            </p>
+                        </div>
+
+                        <!-- 程序正義 -->
+                        <div class="bg-slate-50 rounded-xl p-6 border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-blue-500"></div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-1">2. 程序正義</h4>
+                            <p class="text-xs font-bold text-blue-600 mb-4 tracking-wider uppercase">Procedural Justice</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                確保利害關係人有足夠的管道參與公正轉型政策規劃過程。包括促進包容、參與、透明及可課責的政策規劃與管理；確保參與者皆受組織、政策、管理者及管理作為等的合法性；鼓勵地方參與及合作；以及確保利害關係人對爭端解決機制的近用。
+                            </p>
+                        </div>
+
+                        <!-- 分配正義 -->
+                        <div class="bg-slate-50 rounded-xl p-6 border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+                            <h4 class="text-xl font-bold text-slate-800 mb-1">3. 分配正義</h4>
+                            <p class="text-xs font-bold text-emerald-600 mb-4 tracking-wider uppercase">Distributional Justice</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                確保經濟體在淨零轉型的過程中，利害關係人因轉型決策受益或受損的公平性。包括考慮成本與利益在時間、空間及不同群體間分配的公平性；設計公平補償與減緩機制；合宜管理以提升社會性與分配性結果。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Energy Plan -->
+            <section id="energy-plan" class="tab-content">
+                <div class="space-y-8">
+                    <!-- Strategic Overview -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                        <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-blue-500 pl-4 mb-6">核心方針與治理機制 (能源部門)</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-800 mb-3 flex items-center">
+                                    <span class="bg-blue-100 text-blue-700 p-1.5 rounded mr-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"></path></svg></span>
+                                    總體目標
+                                </h3>
+                                <p class="text-slate-600 leading-relaxed text-sm">建構「穩定供應、低碳永續、能源自主、產業共榮」之能源體系。以「及早溝通、議題對焦、持續回饋」為原則，確保綠能發展兼顧包容性與社會公平性。</p>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-800 mb-3 flex items-center">
+                                    <span class="bg-blue-100 text-blue-700 p-1.5 rounded mr-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg></span>
+                                    涵蓋八大減碳旗艦計畫
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">太陽光電</span>
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">離岸風電</span>
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">地熱</span>
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">小水力</span>
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">科技儲能</span>
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">去碳燃氫</span>
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">氫能供應鏈</span>
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">CCUS碳封存</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Four Pillars Grid -->
+                    <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-blue-500 pl-4 mt-10">四大推動面向與具體作為</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+                        
+                        <!-- Pillar 1 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-md transition-shadow">
+                            <div class="flex items-center space-x-4 mb-6 pb-4 border-b border-slate-100">
+                                <div class="p-3 bg-indigo-50 rounded-xl text-indigo-600">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">就業輔導</h3>
+                            </div>
+                            <ul class="space-y-6">
+                                <li>
+                                    <h4 class="font-bold text-indigo-700 mb-2 flex items-center"><span class="mr-2">🌱</span> 綠領人才培育與認證</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">離岸風電</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">地熱</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">小水力</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        建立6座離岸風電GWO認證中心(累計培育3,477人次)並推動模組化發展；每年提供學校地熱相關獎學金11名以培育專才；小水力開發優先引導在地人力進用，建立完整綠領人才庫。
+                                    </p>
+                                </li>
+                                <li>
+                                    <h4 class="font-bold text-indigo-700 mb-2 flex items-center"><span class="mr-2">🔄</span> 傳統勞工技能轉銜</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">去碳燃氫</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">氫能供應鏈</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">CCUS碳封存</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        協助傳統火力電廠與石化煉製業員工轉型。辦理「電力淨零排放培訓課程」(涵蓋氫能操作、低碳發電、CCUS實務)，推行SAF(永續航空燃料)ISCC認證課程，並明訂新興能源的職安查核機制。
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Pillar 2 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-md transition-shadow">
+                            <div class="flex items-center space-x-4 mb-6 pb-4 border-b border-slate-100">
+                                <div class="p-3 bg-emerald-50 rounded-xl text-emerald-600">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">產業協助</h3>
+                            </div>
+                            <ul class="space-y-6">
+                                <li>
+                                    <h4 class="font-bold text-emerald-700 mb-2 flex items-center"><span class="mr-2">🛡️</span> 降低受影響產業衝擊</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">太陽光電</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">離岸風電</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        針對農漁業：推動「漁電共生環社檢核」劃設專區與推廣公版契約，保障養殖戶權益；訂定「離岸式風力發電廠漁業補償基準」，並公告海域敏感圖資避讓，促進漁業與綠能共存共榮。
+                                    </p>
+                                </li>
+                                <li>
+                                    <h4 class="font-bold text-emerald-700 mb-2 flex items-center"><span class="mr-2">📉</span> 降低投資風險與擴大參與</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">地熱</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">科技儲能</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">氫能供應鏈</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        分攤中小企業與新技術導入的高昂資本風險：推動《地熱能發電示範獎勵辦法》提供探勘獎勵金；辦理表後科技儲能設備設置補助；並提供定置型燃料電池發電系統之設置補助。
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Pillar 3 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-md transition-shadow">
+                            <div class="flex items-center space-x-4 mb-6 pb-4 border-b border-slate-100">
+                                <div class="p-3 bg-amber-50 rounded-xl text-amber-600">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">資源引導</h3>
+                            </div>
+                            <ul class="space-y-6">
+                                <li>
+                                    <h4 class="font-bold text-amber-700 mb-2 flex items-center"><span class="mr-2">🤝</span> 擴大多元與弱勢參與</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">太陽光電</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">小水力</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">地熱</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        降低門檻：放寬公民電廠門檻至10kW(已輔導76個社區)；小水力新增1-100kW微型躉購費率級距；地熱躉購費率加成1%並推動原鄉示範獎勵；推動家戶屋頂光電(目標補助10萬戶以上)。
+                                    </p>
+                                </li>
+                                <li>
+                                    <h4 class="font-bold text-amber-700 mb-2 flex items-center"><span class="mr-2">🏘️</span> 綠能利益在地共享</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">太陽光電</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">離岸風電</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        落實「電力開發協助金(電協金)」機制：明文規範補助型電協金需有 50% 專款專用於案場所在之鄉鎮市區，直接回饋於地方基礎建設、社會福利與居民福祉。
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Pillar 4 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-md transition-shadow">
+                            <div class="flex items-center space-x-4 mb-6 pb-4 border-b border-slate-100">
+                                <div class="p-3 bg-rose-50 rounded-xl text-rose-600">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">社會安全</h3>
+                            </div>
+                            <ul class="space-y-6">
+                                <li>
+                                    <h4 class="font-bold text-rose-700 mb-2 flex items-center"><span class="mr-2">🚨</span> 風險管理與公共安全</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">科技儲能</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">氫能供應鏈</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">CCUS碳封存</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        化解公眾疑慮：修訂「提升儲能系統消防安全管理指引」納入表後儲能；制定《加氫站銷售氫燃料經營許可管理辦法》；落實CCUS封存長期地質安全監測，並推動CCS政策環評。
+                                    </p>
+                                </li>
+                                <li>
+                                    <h4 class="font-bold text-rose-700 mb-2 flex items-center"><span class="mr-2">📢</span> 資訊公開與程序正義</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">太陽光電</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">地熱</span>
+                                        <span class="px-2 py-0.5 bg-blue-50 text-blue-600 border border-blue-100 rounded text-xs font-semibold">CCUS碳封存</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        建立「光電資訊透明平台」(新增公開案場150件)及「CCUS管理平台」；修正《電業登記規則》強制開發前辦理「地方公開說明會」；訂定地熱開發原住民族諮商同意參與指引；結合「光電跨域廉政平台」排除障礙。
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 4: Manufacturing Plan -->
+            <section id="mfg-plan" class="tab-content">
+                <div class="space-y-8">
+                    <!-- Strategic Overview -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+                        <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-emerald-500 pl-4 mb-6">核心方針與治理機制 (製造部門)</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-800 mb-3 flex items-center">
+                                    <span class="bg-emerald-100 text-emerald-700 p-1.5 rounded mr-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></span>
+                                    總體目標與挑戰
+                                </h3>
+                                <p class="text-slate-600 leading-relaxed text-sm">目標於119年(2030)將排碳絕對減量至117.4百萬公噸 (減量18%)。透過提供各項政策資源與輔導，協助企業克服「人才、技術、資金」的轉型門檻，以循證治理精準推動政策。</p>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-slate-800 mb-3 flex items-center">
+                                    <span class="bg-emerald-100 text-emerald-700 p-1.5 rounded mr-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg></span>
+                                    推動架構與路徑
+                                </h3>
+                                <div class="flex flex-wrap gap-2 mb-3">
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">製程改善</span>
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">能源轉換</span>
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">循環經濟</span>
+                                    <span class="px-3 py-1.5 bg-slate-50 text-slate-700 rounded-lg text-sm font-medium border border-slate-200 shadow-sm">深度節能(ESCO)</span>
+                                </div>
+                                <p class="text-slate-600 text-sm leading-relaxed">成立七大產業「淨零工作小組」；採取「先大後小、以大帶小」模式，由中心廠或國（公）營事業引領示範，帶動供應鏈體系共同邁向綠色願景。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Four Pillars Grid -->
+                    <h2 class="text-2xl font-bold text-slate-900 border-l-4 border-emerald-500 pl-4 mt-10">四大推動面向與具體作為</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+                        
+                        <!-- Pillar 1 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-md transition-shadow">
+                            <div class="flex items-center space-x-4 mb-6 pb-4 border-b border-slate-100">
+                                <div class="p-3 bg-indigo-50 rounded-xl text-indigo-600">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">就業輔導</h3>
+                            </div>
+                            <ul class="space-y-6">
+                                <li>
+                                    <h4 class="font-bold text-indigo-700 mb-2 flex items-center"><span class="mr-2">🎓</span> 專業認證與能力鑑定</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">製程改善</span>
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">深度節能(ESCO)</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        推動「iPAS淨零碳規劃管理師」能力鑑定制度，協助企業建立可辨識、可驗證之標準化專業人才庫，充實淨零轉型所需之專業知能。
+                                    </p>
+                                </li>
+                                <li>
+                                    <h4 class="font-bold text-indigo-700 mb-2 flex items-center"><span class="mr-2">🛠️</span> 深度實務輔導與職能重塑</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">製程改善</span>
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">能源轉換</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        115-117年預估提供3,000人次以上人才培訓，由專家團隊深入工廠，協助勞工提升低碳製程與數位系統等相關實務技能，促進職務穩健轉銜。
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Pillar 2 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-md transition-shadow">
+                            <div class="flex items-center space-x-4 mb-6 pb-4 border-b border-slate-100">
+                                <div class="p-3 bg-emerald-50 rounded-xl text-emerald-600">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">產業協助</h3>
+                            </div>
+                            <ul class="space-y-6">
+                                <li>
+                                    <h4 class="font-bold text-emerald-700 mb-2 flex items-center"><span class="mr-2">🔍</span> 節能診斷與制度導入</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">製程改善</span>
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">深度節能(ESCO)</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        協助中小企業推動節能診斷、導入EMS(能源管理系統)及溫室氣體碳盤查。115-117年預計輔導450家次導入高效率設備(空壓、空調、熱回收等)，建立制度化能源管理。
+                                    </p>
+                                </li>
+                                <li>
+                                    <h4 class="font-bold text-emerald-700 mb-2 flex items-center"><span class="mr-2">🔗</span> 區域協作與大廠領航</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">能源轉換</span>
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">循環經濟</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        完備ESCO(能源技術服務業)運作環境；推動「中鋼減碳旗艦計畫」、「中油減碳旗艦計畫」進行示範。建立區域級協作平台與循環產業園區，依產業特性提供支持方案。
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Pillar 3 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-md transition-shadow">
+                            <div class="flex items-center space-x-4 mb-6 pb-4 border-b border-slate-100">
+                                <div class="p-3 bg-amber-50 rounded-xl text-amber-600">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">資源引導</h3>
+                            </div>
+                            <ul class="space-y-6">
+                                <li>
+                                    <h4 class="font-bold text-amber-700 mb-2 flex items-center"><span class="mr-2">💰</span> 實質資金補助與媒合</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">製程改善</span>
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">能源轉換</span>
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">循環經濟</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        針對相關產業，115-117年預計提供90家次以上之經費補助，涵蓋製程最佳化、生質能/熱回收系統建置等，協助企業減輕轉型初期的資金壓力。
+                                    </p>
+                                </li>
+                                <li>
+                                    <h4 class="font-bold text-amber-700 mb-2 flex items-center"><span class="mr-2">📜</span> 擴大投資抵減鼓勵機制</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">製程改善</span>
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">深度節能(ESCO)</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        配合《產業創新條例》第10條之1修正，將節能減碳軟硬體與技術服務投資抵減上限由10億元提升至20億元 (114-118年適用)，鼓勵企業擴大投入綠色升級。
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Pillar 4 -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 hover:shadow-md transition-shadow">
+                            <div class="flex items-center space-x-4 mb-6 pb-4 border-b border-slate-100">
+                                <div class="p-3 bg-rose-50 rounded-xl text-rose-600">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"></path></svg>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">社會安全</h3>
+                            </div>
+                            <ul class="space-y-6">
+                                <li>
+                                    <h4 class="font-bold text-rose-700 mb-2 flex items-center"><span class="mr-2">🏢</span> 國營事業領頭示範與關懷</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">製程改善</span>
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">能源轉換</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        由國營事業率先展開周邊社區關懷與地方溝通。例如中鋼公司預計辦理360人次外部永續技能培訓；中油公司預計辦理480人次內部訓練，落實企業社會責任。
+                                    </p>
+                                </li>
+                                <li>
+                                    <h4 class="font-bold text-rose-700 mb-2 flex items-center"><span class="mr-2">🌐</span> 多元社會連結與透明溝通</h4>
+                                    <div class="pl-6 mb-2 flex flex-wrap gap-2">
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">循環經濟</span>
+                                        <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded text-xs font-semibold">深度節能(ESCO)</span>
+                                    </div>
+                                    <p class="text-slate-600 text-sm leading-relaxed pl-6">
+                                        串聯媒體、非政府組織(NGO)、產業工會及地方網絡，建構資訊透明平台。定期辦理政策公聽會與說明會(每年至少4場)，增進社會對新興技術(如CCUS)之理解與信任。
+                                    </p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const titles = {
+            'timeline': '計畫推動期程',
+            'meetings': '溝通與協調機制',
+            'justice': '三種核心正義',
+            'energy-plan': '能源部門方案 ',
+            'mfg-plan': '製造部門方案'
+        };
+
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Reset all buttons style
+            document.querySelectorAll('nav button').forEach(el => {
+                el.classList.remove('bg-primary-800', 'border-primary-accent');
+                el.classList.add('border-transparent');
+            });
+
+            // Show selected content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Highlight selected button
+            const btn = document.getElementById('btn-' + tabId);
+            btn.classList.add('bg-primary-800', 'border-primary-accent');
+            btn.classList.remove('border-transparent');
+
+            // Update Header Title
+            document.getElementById('current-section-title').innerText = titles[tabId];
+        }
+    </script>
+</body>
+</html>
